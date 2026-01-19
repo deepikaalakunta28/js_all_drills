@@ -1,3 +1,4 @@
+
 let inventory = [{"id":1,"car_make":"Lincoln","car_model":"Navigator","car_year":2009},
 {"id":2,"car_make":"Mazda","car_model":"Miata MX-5","car_year":2001},
 {"id":3,"car_make":"Land Rover","car_model":"Defender Ice Edition","car_year":2010},
@@ -48,4 +49,97 @@ let inventory = [{"id":1,"car_make":"Lincoln","car_model":"Navigator","car_year"
 {"id":48,"car_make":"Dodge","car_model":"Magnum","car_year":2008},
 {"id":49,"car_make":"Chrysler","car_model":"Sebring","car_year":1996},
 {"id":50,"car_make":"Lincoln","car_model":"Town Car","car_year":1999}];
-module.exports = inventory;
+
+
+// ==== Problem #1 ====
+// The dealer can't recall the information for a car with an id of 33 on his lot. Help the dealer find out which car has an id of 33 by calling a function that will return the data for that car. Then log the car's year, make, and model in the console log in the format of:
+"Car 33 is a *car year goes here* *car make goes here* *car model goes here*"
+
+function cardealer(data){
+    for(let user in data){
+        let userid=data[user].id
+        let year=data[user].car_year
+        let make=data[user].car_make
+        let mode=data[user].car_model
+        if(userid===33){
+            return `Car ${userid} is a ${year} ${make} ${mode}`
+        }
+    }
+}
+console.log(cardealer(inventory))
+
+
+// ==== Problem #2 ====
+// The dealer needs the information on the last car in their inventory. Execute a function to find what the make and model of the last car in the inventory is?  Log the make and model into the console in the format of:
+"Last car is a *car make goes here* *car model goes here*"
+
+function lastCarInfo(data) {
+  let lastCar = data[data.length - 1];
+  return `Last car is a ${lastCar.car_make} ${lastCar.car_model}`;
+}
+
+console.log(lastCarInfo(inventory));
+
+// ==== Problem #3 ====
+// The marketing team wants the car models listed alphabetically on the website. Execute a function to Sort all the car model names into alphabetical order and log the results in the console as it was returned.
+
+function carmodelsalphab(data){
+    let result=[]
+    for(let user in data){
+        let carmodel=data[user].car_model
+        result.push(carmodel)
+    }
+    return result.sort((a,b)=>a.localeCompare(b))
+}
+console.log(carmodelsalphab(inventory))
+
+
+// ==== Problem #4 ====
+// The accounting team needs all the years from every car on the lot. Execute a function that will return an array from the dealer data containing only the car years and log the result in the console as it was returned.
+
+function getCarYears(data) {
+  let result = [];
+
+  for (let user in data) {
+    let caryear = data[user].car_year;
+    result.push(caryear);
+  }
+
+  return result;
+}
+
+console.log(getCarYears(inventory));
+
+
+// ==== Problem #5 ====
+// The car lot manager needs to find out how many cars are older than the year 2000. Using the array you just obtained from the previous problem, find out how many cars were made before the year 2000 and return the array of older cars and log its length.
+
+function carmodelsalphab(data){
+    let count=0
+    let result=[]
+    for(let user in data){
+        let caryear=data[user].car_year
+        if(caryear<2000){
+            result.push(caryear)
+            count+=1
+        }
+    }
+    return {result,count}
+}
+console.log(carmodelsalphab(inventory))
+
+// ==== Problem #6 ====
+// A buyer is interested in seeing only BMW and Audi cars within the inventory.  Execute a function and return an array that only contains BMW and Audi cars.  Once you have the BMWAndAudi array, use JSON.stringify() to show the results of the array in the console.
+
+
+function audibmw(data) {
+  let result = [];
+  for (let user in data) {
+    let carmake = data[user].car_make;
+    if (carmake === "Audi" || carmake === "BMW") {
+      result.push(data[user]);
+    }
+  }
+  return result;
+}
+console.log(JSON.stringify(audibmw(inventory)));
